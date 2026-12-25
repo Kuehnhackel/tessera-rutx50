@@ -1,0 +1,31 @@
+# Every push: the manifest check of the Tessera app, then the bench. It builds the real firmware with this plugin on a
+# few screens and photographs every tile, light and dark. The pictures are the artifact "preview" of the run.
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: plugin }
+      - uses: actions/checkout@v4
+        with: { repository: MaxGramser/tessera-plugins, path: tessera-plugins }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update && sudo apt-get install -y build-essential libsdl2-dev
+      - run: pip install pyyaml uv
+      - run: python3 tessera-plugins/tools/preview.py --setup
+      - run: python3 tessera-plugins/tools/preview.py plugin --board crowpanel101 --board guition --board cyd --strict
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preview
+          path: plugin/.preview
+          include-hidden-files: true

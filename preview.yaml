@@ -1,0 +1,90 @@
+# What tools/preview.py shows: the tiles on every kind of screen (docs/PREVIEW.md). Never put a secret here. The tiles
+# take their entities from the manifest's defaults.
+tiles:
+  - { tile: wifi, name: Add the Wi-Fi of a campsite, sizes: [3x5, 2x3, 2x2] }
+  - { tile: connection, name: Online over Wi-Fi, sizes: [2x5, 2x3, 2x2] }
+  - { tile: mobile, name: Mobile network, sizes: [3x5, 2x3, 2x2] }
+  - { tile: access, name: Access from outside, sizes: [2x5, 2x3, 2x2] }
+
+states:
+  sensor.router_rutx50_uplink:
+    state: "wifi"
+    attributes: {}
+  binary_sensor.router_rutx50_internet:
+    state: "on"
+    attributes: {}
+  sensor.router_rutx50_wlan_netz:
+    state: "Camping Ostsee"
+    attributes: {}
+  sensor.router_rutx50_wlan_signal:
+    state: "-61"
+    attributes: {"unit_of_measurement": "dBm"}
+  sensor.router_rutx50_hotspot_anmeldung:
+    state: "idle"
+    attributes: {}
+  select.router_rutx50_uplink_prioritat:
+    state: "wifi_first"
+    attributes: {"options": ["wifi_first", "mobile_first"]}
+  button.router_rutx50_wlans_suchen:
+    state: "2026-12-25T10:00:00+00:00"
+    attributes: {}
+  select.router_rutx50_gefundene_wlans:
+    state: "Camping Ostsee"
+    attributes: {"options": ["Camping Ostsee", "Camping Ostsee 5G", "Hafen-Gast", "Strandbar", "FRITZ!Box 7590", "Platzwart", "Vodafone Hotspot", "WoMo-Nachbar", "Restaurant Kajüte"]}
+  text.router_rutx50_wlan_passwort:
+    state: ""
+    attributes: {}
+  button.router_rutx50_ausgewahltes_wlan_hinzufugen:
+    state: "unknown"
+    attributes: {}
+  sensor.router_rutx50_letzte_wlan_aktion:
+    state: "Camping Ostsee gespeichert"
+    attributes: {}
+  select.router_rutx50_gespeicherte_wlans:
+    state: "Camping Ostsee"
+    attributes: {"options": ["Camping Ostsee", "Zuhause"]}
+  button.router_rutx50_ausgewahltes_wlan_verbinden:
+    state: "unknown"
+    attributes: {}
+  button.router_rutx50_ausgewahltes_wlan_entfernen:
+    state: "unknown"
+    attributes: {}
+  sensor.router_internal_modem_netzwerktyp:
+    state: "5G NSA"
+    attributes: {}
+  sensor.router_internal_modem_band:
+    state: "B3 + N78"
+    attributes: {}
+  sensor.router_internal_modem_rsrp:
+    state: "-93"
+    attributes: {"unit_of_measurement": "dBm"}
+  sensor.router_internal_modem_sinr:
+    state: "11"
+    attributes: {"unit_of_measurement": "dB"}
+  select.router_internal_modem_sim_slot:
+    state: "sim_1"
+    attributes: {"options": ["sim_1", "sim_2"]}
+  sensor.router_rutx50_datenverbrauch_heute:
+    state: "1.84"
+    attributes: {"unit_of_measurement": "GB"}
+  sensor.router_rutx50_datenverbrauch_monat:
+    state: "42.6"
+    attributes: {"unit_of_measurement": "GB"}
+  switch.router_internal_modem_daten_roaming_sim_1_erlauben:
+    state: "on"
+    attributes: {}
+  switch.router_internal_modem_daten_roaming_sim_2_erlauben:
+    state: "off"
+    attributes: {}
+  switch.router_rutx50_firewall_regel_enable_http_wan:
+    state: "off"
+    attributes: {}
+  switch.router_rutx50_firewall_regel_enable_https_wan:
+    state: "off"
+    attributes: {}
+  switch.router_rutx50_firewall_regel_enable_ssh_wan:
+    state: "off"
+    attributes: {}
+  button.router_rutx50_router_neu_starten:
+    state: "unknown"
+    attributes: {}

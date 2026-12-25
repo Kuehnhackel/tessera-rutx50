@@ -1,0 +1,126 @@
+# The manifest: who made the plugin, what it may do, and what the Tessera app shows. It holds no code and no words:
+# every name, label and hint below is a key into translations/<language>.json, part "app" (docs/MANIFEST.md).
+id: rutx50
+version: 0.1.0
+# 0.27 for entity options with a default, 0.31 for keys on a tile and tessera::wish on a tile and in a popup.
+api: "0.31"
+icon: router-wireless
+maintainer: Kuehnhackel
+license: MIT
+stage: beta
+topics: [tech, travel]
+requires:
+  esphome: 2026.6.2
+boards: any
+flash_kb: 30
+
+permissions:
+  # The keys press the router's buttons, the lists choose an option, the switches switch roaming and the firewall's
+  # rules, the keyboard sends the Wi-Fi password, and one key opens the router for a hotspot's login page.
+  home_assistant_actions: [button.press, select.select_option, switch.turn_on, switch.turn_off, text.set_value,
+                           teltonika_control.portal_mode]
+
+# The entities are those of the integration Teltonika Control (github.com/BetaHydri/teltonika-control-ha), which this
+# plugin needs. Every option holds the one a RUTX50 called "Router RUTX50" has in a German Home Assistant, so the tiles
+# work as soon as they are placed. Another name or language: Fill from a device, which goes by the integration's own keys
+# (`matches`).
+tiles:
+  # What the router is connected through, and what it prefers.
+  - id: connection
+    name: connection_name
+    icon: router-wireless
+    sizes: { min: 2x2, max: 9x9 }
+    memory: 5000
+    example: connection_example
+    from_device: true
+    options:
+      - { id: uplink, kind: entity, domains: [sensor], matches: [uplink],
+          default: sensor.router_rutx50_uplink, label: opt_uplink }
+      - { id: internet, kind: entity, domains: [binary_sensor], matches: [internet],
+          default: binary_sensor.router_rutx50_internet, label: opt_internet }
+      - { id: wifi_name, kind: entity, domains: [sensor], matches: [wifi_ssid],
+          default: sensor.router_rutx50_wlan_netz, label: opt_wifi_name }
+      - { id: wifi_signal, kind: entity, domains: [sensor], attributes: [unit_of_measurement], matches: [wifi_signal],
+          default: sensor.router_rutx50_wlan_signal, label: opt_wifi_signal }
+      - { id: portal, kind: entity, domains: [sensor], matches: [portal_state],
+          default: sensor.router_rutx50_hotspot_anmeldung, label: opt_portal }
+      - { id: priority, kind: entity, domains: [select], attributes: [options], matches: [priority],
+          default: select.router_rutx50_uplink_prioritat, label: opt_priority }
+      - { id: portal_minutes, kind: number, min: 1, max: 30, step: 1, unit: min, default: 10, label: opt_portal_minutes,
+          hint: opt_portal_minutes_hint }
+
+  # A new Wi-Fi in four steps (search, choose, password, add), and the networks the router knows.
+  - id: wifi
+    name: wifi_tile_name
+    icon: wifi
+    sizes: { min: 2x2, max: 9x9 }
+    memory: 6000
+    example: wifi_example
+    from_device: true
+    options:
+      - { id: scan, kind: entity, domains: [button], matches: [scan_wifi],
+          default: button.router_rutx50_wlans_suchen, label: opt_scan }
+      - { id: found, kind: entity, domains: [select], attributes: [options], matches: [found_networks],
+          default: select.router_rutx50_gefundene_wlans, label: opt_found }
+      - { id: password, kind: entity, domains: [text], matches: [wifi_password],
+          default: text.router_rutx50_wlan_passwort, label: opt_password }
+      - { id: add, kind: entity, domains: [button], matches: [add_network],
+          default: button.router_rutx50_ausgewahltes_wlan_hinzufugen, label: opt_add }
+      - { id: result, kind: entity, domains: [sensor], matches: [last_action],
+          default: sensor.router_rutx50_letzte_wlan_aktion, label: opt_result }
+      - { id: saved, kind: entity, domains: [select], attributes: [options], matches: [saved_networks],
+          default: select.router_rutx50_gespeicherte_wlans, label: opt_saved }
+      - { id: connect, kind: entity, domains: [button], matches: [connect_network],
+          default: button.router_rutx50_ausgewahltes_wlan_verbinden, label: opt_connect }
+      - { id: remove, kind: entity, domains: [button], matches: [remove_network],
+          default: button.router_rutx50_ausgewahltes_wlan_entfernen, label: opt_remove }
+
+  # The mobile network: how good it is, which SIM, what was used, and roaming.
+  - id: mobile
+    name: mobile_name
+    icon: phone
+    sizes: { min: 2x2, max: 9x9 }
+    memory: 6000
+    example: mobile_example
+    from_device: true
+    options:
+      - { id: network, kind: entity, domains: [sensor], matches: [connection_type],
+          default: sensor.router_internal_modem_netzwerktyp, label: opt_network }
+      - { id: band, kind: entity, domains: [sensor], matches: [band],
+          default: sensor.router_internal_modem_band, label: opt_band }
+      - { id: rsrp, kind: entity, domains: [sensor], attributes: [unit_of_measurement], matches: [rsrp],
+          default: sensor.router_internal_modem_rsrp, label: opt_rsrp }
+      - { id: sinr, kind: entity, domains: [sensor], attributes: [unit_of_measurement], matches: [sinr],
+          default: sensor.router_internal_modem_sinr, label: opt_sinr }
+      - { id: sim, kind: entity, domains: [select], attributes: [options], matches: [sim],
+          default: select.router_internal_modem_sim_slot, label: opt_sim }
+      - { id: today, kind: entity, domains: [sensor], attributes: [unit_of_measurement], matches: [data_today],
+          default: sensor.router_rutx50_datenverbrauch_heute, label: opt_today }
+      - { id: month, kind: entity, domains: [sensor], attributes: [unit_of_measurement], matches: [data_month],
+          default: sensor.router_rutx50_datenverbrauch_monat, label: opt_month }
+      - { id: roaming1, kind: entity, domains: [switch], matches: [daten_roaming_sim_1_erlauben, roaming_sim_1],
+          default: switch.router_internal_modem_daten_roaming_sim_1_erlauben, label: opt_roaming1 }
+      - { id: roaming2, kind: entity, domains: [switch], matches: [daten_roaming_sim_2_erlauben, roaming_sim_2],
+          default: switch.router_internal_modem_daten_roaming_sim_2_erlauben, label: opt_roaming2 }
+
+  # Who may reach the router from the internet, and its restart. Every key asks first.
+  - id: access
+    name: access_name
+    icon: shield-lock
+    sizes: { min: 2x2, max: 9x9 }
+    memory: 3500
+    example: access_example
+    from_device: true
+    options:
+      - { id: http, kind: entity, domains: [switch], matches: [enable_http_wan],
+          default: switch.router_rutx50_firewall_regel_enable_http_wan, label: opt_http }
+      - { id: https, kind: entity, domains: [switch], matches: [enable_https_wan],
+          default: switch.router_rutx50_firewall_regel_enable_https_wan, label: opt_https }
+      - { id: ssh, kind: entity, domains: [switch], matches: [enable_ssh_wan],
+          default: switch.router_rutx50_firewall_regel_enable_ssh_wan, label: opt_ssh }
+      - { id: restart, kind: entity, domains: [button], matches: [reboot],
+          default: button.router_rutx50_router_neu_starten, label: opt_restart }
+
+cards:
+  # The keyboard for the Wi-Fi password.
+  - { id: password, name: password_card_name, wide: true }
