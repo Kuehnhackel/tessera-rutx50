@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+- A dot beside the internet and the signal values says how good they are, in green, amber or red. The values themselves
+  keep the screen's ink, so they read in the light look too.
+
 ## 0.1.0
 - The first version: four tiles for a Teltonika RUTX50 in Home Assistant: connection, Wi-Fi with a
   keyboard for the password, mobile network, and access from outside with the restart.

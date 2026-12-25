@@ -146,7 +146,10 @@ class Screen:
         if kind == 'value':
             nw = min(w * 11 // 20, self.tw(words, 'BODY_LARGE') + 2)
             self.line(words, 'BODY_LARGE', 'MUTED', x, y, nw, h)
-            return self.line(said, self.value_font(said, w - nw - px(10), h), tone or 'INK', x + nw + px(10), y, w - nw - px(10), h, 'r')
+            dot = px(12); room = dot + px(8) if tone else 0
+            space = w - nw - px(10) - room; f = self.value_font(said, space, h)
+            if tone: self.block(x + w - self.tw(said, f) - room, y + (h - dot) // 2, dot, dot, tone, dot // 2)
+            return self.line(said, f, 'INK', x + w - space, y, space, h, 'r')
         if kind == 'note':
             self.line(words, 'BODY', 'MUTED', x, y, w, body)
             for i, l in enumerate(self.wrap(said, 'BODY_LARGE', w)[:2]):
@@ -167,11 +170,11 @@ class Screen:
             most = max(large, min(self.lh('HEADLINE'), h - body - px(10)))
             at = y + (h - body - most) // 2
             self.line(words, 'BODY', 'MUTED', x + pad, at, inner, body)
-            self.line(said, self.value_font(said, inner, most), tone or 'INK', x + pad, at + body, inner, most)
+            self.line(said, self.value_font(said, inner, most), 'INK' if tone in (None, 'BUSY') else tone, x + pad, at + body, inner, most)
         else:
             nw = min(inner * 11 // 20, self.tw(words, 'BODY_LARGE') + 2)
             self.line(words, 'BODY_LARGE', 'INK', x + pad, y, nw, h)
-            self.line(said, 'BODY_LARGE', tone or 'MUTED', x + pad + nw + px(10), y, inner - nw - px(10), h, 'r')
+            self.line(said, 'BODY_LARGE', 'MUTED' if tone in (None, 'BUSY') else tone, x + pad + nw + px(10), y, inner - nw - px(10), h, 'r')
 
     # ---- a page of tiles on a grid
     def page(self, tiles, states, cols=5, rows=5):

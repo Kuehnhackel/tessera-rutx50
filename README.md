@@ -13,7 +13,7 @@ Teltonika RUTX50 on a 10-inch screen with an ESP32-P4.
 |---|---|
 | **Connection** | Active uplink, internet, connected Wi-Fi and its signal, hotspot login. Choose the priority, start the hotspot login. |
 | **Wi-Fi** | A new network in four steps: search, choose, type the password on the screen's keyboard, add. Connect to a saved network or remove it. |
-| **Mobile network** | Network, band, RSRP and SINR (green, amber or red), data used today and this month. Choose the SIM slot, switch roaming. |
+| **Mobile network** | Network, band, RSRP and SINR (with a green, amber or red dot), data used today and this month. Choose the SIM slot, switch roaming. |
 | **Access from outside** | Allow or block HTTP, HTTPS and SSH from the internet, restart the router. |
 
 Roaming, access from outside, removing a network and the restart ask first.

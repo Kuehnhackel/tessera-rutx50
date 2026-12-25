@@ -90,6 +90,7 @@ static const Panel PANELS[] = {
     {"access", "access", ICON_SHIELD, ACCESS, size(ACCESS)},
 };
 static constexpr int MOST_ITEMS = 12;
+static constexpr int DOT = 12;  // the dot of a judged value
 
 static bool is_key(Kind k) { return k != Kind::HEADING && k != Kind::VALUE && k != Kind::NOTE; }
 
@@ -198,7 +199,7 @@ class PanelTile : public tessera::Tile {
     char entity[96] = "", state[96] = "", unit[12] = "";
     bool drawn = false, stacked = false;
     Key key;                              // PRESS and PORTAL whole; of the others its block alone
-    lv_obj_t *label{}, *value{}, *mark{}, *rule{};  // mark: a select's arrow, a switch's knob
+    lv_obj_t *label{}, *value{}, *mark{}, *rule{};  // mark: a select's arrow, a switch's knob, a value's dot
     lv_obj_t *track{};
     Box said;                             // where the value stands; its font is the largest of two that fits
     int knob_off = 0, knob_on = 0, knob_y = 0;
@@ -274,6 +275,15 @@ class PanelTile : public tessera::Tile {
         const int name_w = std::min(b.w * 11 / 20, ui::text_width(words, Font::BODY_LARGE) + 2), gap = ui::px(10);
         r.label = line(parent, Font::BODY_LARGE, theme::MUTED, b.x, b.y, name_w, b.h);
         r.said = {b.x + name_w + gap, b.y, b.w - name_w - gap, b.h};
+        // How good a value is says a dot before it: amber words do not read on the light look's white.
+        if (r.item->judge != Judge::NONE) {
+          const int dot = ui::px(DOT), room = dot + ui::px(8);
+          r.said.x += room;
+          r.said.w -= room;
+          r.mark = ui::block(parent, theme::LINE);
+          lv_obj_set_style_radius(r.mark, dot / 2, 0);
+          place(r.mark, r.said.x - room, b.y + (b.h - dot) / 2, dot, dot);
+        }
         r.value = line(parent, Font::BODY_LARGE, theme::INK, r.said.x, r.said.y, r.said.w, r.said.h, LV_TEXT_ALIGN_RIGHT);
         ui::set_text(r.label, words);
         if (rule_below) {
@@ -365,6 +375,8 @@ class PanelTile : public tessera::Tile {
     ui::set_font(r.value, font);
     lv_obj_set_pos(r.value, r.said.x, r.said.y + (r.said.h - h) / 2);
     ui::set_text(r.value, words);
+    if (r.item->kind == Kind::VALUE && r.mark)
+      lv_obj_set_x(r.mark, r.said.x + r.said.w - std::min(r.said.w, ui::text_width(words, font)) - ui::px(DOT + 8));
   }
 
   void paint() {
@@ -385,7 +397,12 @@ class PanelTile : public tessera::Tile {
           ui::set_color(r.label, theme::MUTED);
           if (kind == Kind::VALUE) show(r, said(r));
           else ui::set_text(r.value, said(r));
-          ui::set_tone(r.value, judged(r.item->judge, r.state, r.unit), theme::INK);
+          ui::set_color(r.value, theme::INK);
+          if (r.mark) {
+            const Tone tone = judged(r.item->judge, r.state, r.unit);
+            shown(r.mark, tone != Tone::NORMAL);
+            ui::set_fill(r.mark, tone, theme::LINE);
+          }
           if (r.rule) ui::set_fill(r.rule, Tone::NORMAL, theme::LINE);
           break;
         case Kind::PRESS:
@@ -405,7 +422,8 @@ class PanelTile : public tessera::Tile {
           ui::set_fill(r.track, on ? r.item->on : Tone::NORMAL, theme::PANEL_TOGGLE_OFF);
           ui::set_fill(r.mark, Tone::NORMAL, theme::KNOB);
           lv_obj_set_pos(r.mark, on ? r.knob_on : r.knob_off, r.knob_y);
-          paint_named(r, on ? r.item->on : Tone::NORMAL);
+          // Amber is for the switch alone: as words it is too pale on the light look.
+          paint_named(r, on && r.item->on != Tone::BUSY ? r.item->on : Tone::NORMAL);
           break;
         }
         default:
@@ -484,7 +502,10 @@ class PanelTile : public tessera::Tile {
 // ---- The plugin
 
 void Rutx50::setup() {
-  for (const Panel &panel : PANELS) add_tile(panel.id, [this, &panel]() { return new PanelTile(this, panel); });
+  add_tile("connection", [this]() { return new PanelTile(this, PANELS[0]); });
+  add_tile("wifi", [this]() { return new PanelTile(this, PANELS[1]); });
+  add_tile("mobile", [this]() { return new PanelTile(this, PANELS[2]); });
+  add_tile("access", [this]() { return new PanelTile(this, PANELS[3]); });
   add_card("password", [this]() { return new PasswordCard(this); }, true);
 }
 

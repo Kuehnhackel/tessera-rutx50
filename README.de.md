@@ -11,7 +11,7 @@ Kacheln auf dem Display. Gemacht für einen Teltonika RUTX50 auf einem 10-Zoll-D
 |---|---|
 | **Verbindung** | Aktiver Uplink, Internet, verbundenes WLAN, WLAN-Signal, Hotspot-Anmeldung. Priorität wählen, Hotspot-Anmeldung starten. |
 | **WLAN** | Ein neues Netz in vier Schritten: suchen, wählen, Passwort auf der Display-Tastatur tippen, hinzufügen. Gespeicherte Netze verbinden oder entfernen. |
-| **Mobilfunk** | Netz, Band, RSRP und SINR (grün, gelb oder rot), Verbrauch heute und im Monat. SIM-Slot wählen, Roaming schalten. |
+| **Mobilfunk** | Netz, Band, RSRP und SINR (mit grünem, gelbem oder rotem Punkt), Verbrauch heute und im Monat. SIM-Slot wählen, Roaming schalten. |
 | **Zugriff von außen** | HTTP, HTTPS und SSH aus dem Internet erlauben oder sperren, Router neu starten. |
 
 Roaming, der Zugriff von außen, das Entfernen eines Netzes und der Neustart fragen vorher nach.
