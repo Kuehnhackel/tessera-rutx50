@@ -235,28 +235,43 @@ class PanelTile : public tessera::Tile {
     return ui::mm(18);
   }
 
+  // Whether a key's words fit half a line, so it can share one.
+  bool halves(const Row &r, int half) {
+    const Kind k = r.item->kind;
+    const int words = ui::text_width(plugin_->text(r.item->label), Font::BODY_LARGE) + 2 + ui::px(10);
+    if (k == Kind::PRESS) return words + ui::line_height(Font::ICON_SMALL) + 2 * ui::px(8) <= half;
+    if (k == Kind::PASSWORD) return words + ui::line_height(Font::ICON_SMALL) + 2 * ui::px(14) <= half;
+    return k == Kind::SWITCH && words + ui::px(50) + 2 * ui::px(14) <= half;
+  }
+
   // The rows of the sections in `which` (1 the first, 2 the second, 3 both) into a column. Where they do not all fit,
-  // the values that only tell something go first, from the last; the keys stay.
+  // the headings go first, then short keys share a line, then the values that only tell something go, from the last.
   void lay_out(lv_obj_t *parent, int x, int top, int w, int room, int which) {
     const int gap = ui::px(8);
     Row *in[MOST_ITEMS];
-    int n = 0;
+    bool beside[MOST_ITEMS] = {};  // on the line of the row before it
+    int n = 0, half = (w - gap) / 2;
     for (int i = 0; i < count_; ++i) {
       if (which & (1 << rows_[i].item->section)) in[n++] = &rows_[i];
     }
     auto needed = [&]() {
-      int sum = n ? (n - 1) * gap : 0;
-      for (int i = 0; i < n; ++i) sum += least(in[i]->item->kind);
+      int sum = n ? -gap : 0;
+      for (int i = 0; i < n; ++i)
+        if (!beside[i]) sum += least(in[i]->item->kind) + gap;
       return sum;
     };
     auto drop = [&](auto goes) {
       for (int i = n - 1; i >= 0 && needed() > room; --i)
         if (goes(in[i]->item->kind)) {
-          for (int k = i; k + 1 < n; ++k) in[k] = in[k + 1];
+          if (i + 1 < n && beside[i + 1]) beside[i + 1] = false;
+          for (int k = i; k + 1 < n; ++k) in[k] = in[k + 1], beside[k] = beside[k + 1];
           --n;
         }
     };
     drop([](Kind k) { return k == Kind::HEADING; });
+    for (int i = n - 1; i > 0 && needed() > room; --i)
+      if (in[i]->item->section == in[i - 1]->item->section && halves(*in[i], half) && halves(*in[i - 1], half))
+        beside[i--] = true;
     drop([](Kind k) { return k == Kind::VALUE || k == Kind::NOTE; });
     drop([](Kind) { return true; });
     // What is left over goes to the rows alike, each up to its most.
@@ -265,10 +280,16 @@ class PanelTile : public tessera::Tile {
     for (bool grew = true; grew && spare > 0;) {
       grew = false;
       for (int i = 0; i < n && spare > 0; ++i)
-        if (heights[i] < most(in[i]->item->kind)) ++heights[i], --spare, grew = true;
+        if (!beside[i] && heights[i] < most(in[i]->item->kind)) ++heights[i], --spare, grew = true;
     }
     int y = top;
     for (int i = 0; i < n; ++i) {
+      if (i + 1 < n && beside[i + 1]) {
+        make(parent, *in[i], {x, y, half, heights[i]}, 0);
+        make(parent, *in[i + 1], {x + w - half, y, half, heights[i]}, 0);
+        y += heights[i++] + gap;
+        continue;
+      }
       const bool ruled = i + 1 < n && in[i]->item->kind == Kind::VALUE && in[i + 1]->item->kind == Kind::VALUE;
       make(parent, *in[i], {x, y, w, heights[i]}, ruled ? gap / 2 : 0);
       y += heights[i] + gap;

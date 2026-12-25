@@ -57,8 +57,8 @@ Breite × Höhe auf einem 10-Zoll-Display mit Raster 5 × 5:
 | **Zugriff von außen** | 2 × 5 | 2 × 2 |
 
 Ab 3 Spalten stehen die zwei Abschnitte von WLAN und Mobilfunk nebeneinander, sonst untereinander. Ist eine Kachel
-kleiner als nötig, fallen zuerst Überschriften und Werte weg, zuletzt Tasten. Bei WLAN fehlen mit 2 × 2 oder 2 × 3 auch
-Tasten. Auf kleineren Displays brauchen die Kacheln mehr Felder, am besten die ganze Seite.
+kleiner als nötig, fallen zuerst Überschriften weg, dann rücken kurze Tasten nebeneinander, dann fallen Werte weg und
+zuletzt Tasten. WLAN mit 2 Reihen braucht mindestens 3 Spalten, sonst fehlen Tasten. Auf kleineren Displays brauchen die Kacheln mehr Felder, am besten die ganze Seite.
 
 ## Gut zu wissen
 

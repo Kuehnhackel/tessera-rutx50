@@ -117,19 +117,45 @@ class Screen:
         if k == 'note': return self.lh('BODY') + self.lh('BODY_LARGE') * 5 // 2 + self.px(8)
         return self.mm(18)
 
-    def column(self, rows, x, top, w, room, states):
-        gap, rows = self.px(8), list(rows)
-        needed = lambda: sum(self.least(r[0]) for r in rows) + max(0, len(rows) - 1) * gap
-        for goes in (('heading',), ('value', 'note'), None):
+    def halves(self, r, half):
+        words = self.tw(self.t[r[2]], 'BODY_LARGE') + 2 + self.px(10)
+        more = dict(press=self.lh('ICON_SMALL') + 2 * self.px(8), password=self.lh('ICON_SMALL') + 2 * self.px(14),
+                    switch=self.px(50) + 2 * self.px(14))
+        return r[0] in more and words + more[r[0]] <= half
+
+    def fit(self, rows, w, room):
+        """The rows that fit, and the indexes of those on the line of the row before them."""
+        gap, rows, half = self.px(8), [[r, False] for r in rows], (w - self.px(8)) // 2
+        needed = lambda: sum(self.least(r[0]) + gap for r, beside in rows if not beside) - gap
+        def drop(goes):
             for i in range(len(rows) - 1, -1, -1):
-                if needed() > room and (goes is None or rows[i][0] in goes): del rows[i]
-        heights, spare, grew = [self.least(r[0]) for r in rows], room - needed(), True
+                if needed() > room and (goes is None or rows[i][0][0] in goes):
+                    if i + 1 < len(rows): rows[i + 1][1] = False
+                    del rows[i]
+        drop(('heading',))
+        i = len(rows) - 1
+        while i > 0 and needed() > room:
+            a, b = rows[i - 1][0], rows[i][0]
+            if a[3] == b[3] and self.halves(a, half) and self.halves(b, half): rows[i][1] = True; i -= 1
+            i -= 1
+        drop(('value', 'note')); drop(None)
+        return [r for r, _ in rows], {i for i, (_, beside) in enumerate(rows) if beside}, needed()
+
+    def column(self, rows, x, top, w, room, states):
+        gap, half = self.px(8), (w - self.px(8)) // 2
+        rows, beside, used = self.fit(rows, w, room)
+        heights, spare, grew = [self.least(r[0]) for r in rows], room - used, True
         while grew and spare > 0:
             grew = False
             for i, r in enumerate(rows):
-                if spare > 0 and heights[i] < self.most(r[0]): heights[i] += 1; spare -= 1; grew = True
+                if i not in beside and spare > 0 and heights[i] < self.most(r[0]): heights[i] += 1; spare -= 1; grew = True
         y = top
         for i, (r, h) in enumerate(zip(rows, heights)):
+            if i in beside: continue
+            if i + 1 in beside:
+                self.row(r, x, y, half, h, states); self.row(rows[i + 1], x + w - half, y, half, h, states)
+                y += h + gap
+                continue
             self.row(r, x, y, w, h, states)
             if i + 1 < len(rows) and r[0] == 'value' == rows[i + 1][0]:
                 self.d.rectangle((x * SS, (y + h + gap // 2) * SS, (x + w) * SS, (y + h + gap // 2) * SS + SS - 1), fill=self.look['LINE'])

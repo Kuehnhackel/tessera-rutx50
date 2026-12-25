@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+- In a low tile two short keys stand side by side, so "4. Add" of the Wi-Fi tile and the router's restart no longer go
+  missing at two rows.
+
 ## 0.2.1
 - Each tile says in the editor how large it is best and how small it may be, and the README has a table of the sizes.
 

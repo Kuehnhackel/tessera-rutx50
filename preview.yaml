@@ -1,7 +1,7 @@
 # What tools/preview.py shows: the tiles on every kind of screen (docs/PREVIEW.md). Never put a secret here. The tiles
 # take their entities from the manifest's defaults.
 tiles:
-  - { tile: wifi, name: Add the Wi-Fi of a campsite, sizes: [3x5, 2x3, 2x2] }
+  - { tile: wifi, name: Add the Wi-Fi of a campsite, sizes: [3x5, 3x2, 2x3, 2x2] }
   - { tile: connection, name: Online over Wi-Fi, sizes: [2x5, 2x3, 2x2] }
   - { tile: mobile, name: Mobile network, sizes: [3x5, 2x3, 2x2] }
   - { tile: access, name: Access from outside, sizes: [2x5, 2x3, 2x2] }

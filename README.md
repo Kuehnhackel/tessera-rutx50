@@ -58,7 +58,8 @@ Columns × rows on a 10-inch screen with a 5 × 5 grid:
 | **Access from outside** | 2 × 5 | 2 × 2 |
 
 From 3 columns on, the two sections of Wi-Fi and Mobile network stand side by side, else one under the other. In a
-smaller tile headings and values go first, keys last. Wi-Fi loses keys too at 2 × 2 and 2 × 3. On smaller screens the
+smaller tile headings go first, then short keys move side by side, then values go, and keys last. Wi-Fi with 2 rows
+needs at least 3 columns, or it loses keys. On smaller screens the
 tiles need more of the grid, best the whole page.
 
 ## Good to know
