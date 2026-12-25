@@ -49,7 +49,7 @@ jobs:
         run: |
           # The manifest's rules from the copy --setup fetched, not from the network again.
           tree="$PWD/tessera-plugins/tools/.cache/tessera-$TESSERA_REF"
-          export TESSERA_MANIFEST="$tree/screen_manager/app/plugin_manifest.py" TESSERA_BOARDS="$tree/boards.yaml"
+          export TESSERA_MANIFEST="$tree/screen_manager/app/plugin_manifest.py" TESSERA_BOARDS="$tree/screen_manager/app/boards.json"
           python3 tessera-plugins/tools/preview.py plugin --board ${{ matrix.board }} --strict 2>&1 | tee bench.log
       - name: Say what went wrong
         if: failure()
