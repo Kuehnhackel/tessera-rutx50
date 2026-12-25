@@ -1,7 +1,7 @@
 # The manifest: who made the plugin, what it may do, and what the Tessera app shows. It holds no code and no words:
 # every name, label and hint below is a key into translations/<language>.json, part "app" (docs/MANIFEST.md).
 id: rutx50
-version: 0.2.0
+version: 0.2.1
 # 0.27 for entity options with a default, 0.31 for keys on a tile and tessera::wish on a tile and in a popup.
 api: "0.31"
 icon: router-wireless
@@ -35,7 +35,7 @@ tiles:
     from_device: true
     options:
       - { id: uplink, kind: entity, domains: [sensor], matches: [uplink],
-          default: sensor.router_rutx50_uplink, label: opt_uplink }
+          default: sensor.router_rutx50_uplink, label: opt_uplink, hint: size_connection }
       - { id: internet, kind: entity, domains: [binary_sensor], matches: [internet],
           default: binary_sensor.router_rutx50_internet, label: opt_internet }
       - { id: wifi_name, kind: entity, domains: [sensor], matches: [wifi_ssid],
@@ -66,7 +66,7 @@ tiles:
     from_device: true
     options:
       - { id: scan, kind: entity, domains: [button], matches: [scan_wifi],
-          default: button.router_rutx50_wlans_suchen, label: opt_scan }
+          default: button.router_rutx50_wlans_suchen, label: opt_scan, hint: size_wifi }
       - { id: found, kind: entity, domains: [select], attributes: [options], matches: [found_networks],
           default: select.router_rutx50_gefundene_wlans, label: opt_found }
       - { id: password, kind: entity, domains: [text], matches: [wifi_password],
@@ -92,7 +92,7 @@ tiles:
     from_device: true
     options:
       - { id: operator, kind: entity, domains: [sensor], matches: [operator],
-          default: sensor.router_internal_modem_netzbetreiber, label: opt_operator }
+          default: sensor.router_internal_modem_netzbetreiber, label: opt_operator, hint: size_mobile }
       - { id: network, kind: entity, domains: [sensor], matches: [connection_type],
           default: sensor.router_internal_modem_netzwerktyp, label: opt_network }
       - { id: band, kind: entity, domains: [sensor], matches: [band],
@@ -126,7 +126,7 @@ tiles:
     from_device: true
     options:
       - { id: http, kind: entity, domains: [switch], matches: [enable_http_wan],
-          default: switch.router_rutx50_firewall_regel_enable_http_wan, label: opt_http }
+          default: switch.router_rutx50_firewall_regel_enable_http_wan, label: opt_http, hint: size_access }
       - { id: https, kind: entity, domains: [switch], matches: [enable_https_wan],
           default: switch.router_rutx50_firewall_regel_enable_https_wan, label: opt_https }
       - { id: ssh, kind: entity, domains: [switch], matches: [enable_ssh_wan],

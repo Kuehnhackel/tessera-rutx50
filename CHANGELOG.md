@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1
+- Each tile says in the editor how large it is best and how small it may be, and the README has a table of the sizes.
+
 ## 0.2.0
 - The list of found networks shows the band, a lock and how strong each network is, instead of one long text.
 - What the router says after searching, saving or connecting is in the screen's language.

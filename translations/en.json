@@ -108,13 +108,13 @@
     "name": "RUTX50 router",
     "summary": "Your camper's router on the screen: uplink, campsite Wi-Fi with a keyboard, SIM, roaming and access from outside.",
     "connection_name": "Connection",
-    "connection_example": "Online over Wi-Fi",
+    "connection_example": "Best 2 × 5, at least 2 × 4",
     "wifi_tile_name": "Wi-Fi",
-    "wifi_example": "Search, choose, connect",
+    "wifi_example": "Best 3 × 5, at least 2 × 4 or 3 × 3",
     "mobile_name": "Mobile network",
-    "mobile_example": "Signal, SIM, data, roaming",
+    "mobile_example": "Best 3 × 5, at least 2 × 4 or 3 × 3",
     "access_name": "Access from outside",
-    "access_example": "HTTP, HTTPS, SSH, restart",
+    "access_example": "Best 2 × 5, at least 2 × 2",
     "password_card_name": "Wi-Fi password",
     "opt_uplink": "Active uplink",
     "opt_internet": "Internet",
@@ -151,6 +151,10 @@
     "opt_clients2": "Added to it: second Wi-Fi band",
     "opt_operator": "Operator",
     "opt_limit": "Data limit used (%)",
-    "opt_abroad": "Roaming now"
+    "opt_abroad": "Roaming now",
+    "size_connection": "Size on a 10-inch screen (5 × 5): best 2 × 5, at least 2 × 4. Smaller, and values or keys are left out.",
+    "size_wifi": "Size on a 10-inch screen (5 × 5): best 3 × 5, at least 2 × 4 or 3 × 3. Smaller, and values or keys are left out.",
+    "size_mobile": "Size on a 10-inch screen (5 × 5): best 3 × 5, at least 2 × 4 or 3 × 3. Smaller, and values or keys are left out.",
+    "size_access": "Size on a 10-inch screen (5 × 5): best 2 × 5, at least 2 × 2."
   }
 }

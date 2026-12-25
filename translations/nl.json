@@ -108,13 +108,13 @@
     "name": "RUTX50-router",
     "summary": "De router van je camper op het scherm: uplink, camping-wifi met toetsenbord, sim, roaming en toegang van buiten.",
     "connection_name": "Verbinding",
-    "connection_example": "Online via wifi",
+    "connection_example": "Het best 2 × 5, minstens 2 × 4",
     "wifi_tile_name": "Wifi",
-    "wifi_example": "Zoeken, kiezen, verbinden",
+    "wifi_example": "Het best 3 × 5, minstens 2 × 4 of 3 × 3",
     "mobile_name": "Mobiel netwerk",
-    "mobile_example": "Signaal, sim, data, roaming",
+    "mobile_example": "Het best 3 × 5, minstens 2 × 4 of 3 × 3",
     "access_name": "Toegang van buiten",
-    "access_example": "HTTP, HTTPS, SSH, herstart",
+    "access_example": "Het best 2 × 5, minstens 2 × 2",
     "password_card_name": "Wifi-wachtwoord",
     "opt_uplink": "Actieve uplink",
     "opt_internet": "Internet",
@@ -151,6 +151,10 @@
     "opt_clients2": "Erbij geteld: tweede wifiband",
     "opt_operator": "Provider",
     "opt_limit": "Datalimiet gebruikt (%)",
-    "opt_abroad": "Roaming actief"
+    "opt_abroad": "Roaming actief",
+    "size_connection": "Grootte op 10 inch (raster 5 × 5): het best 2 × 5, minstens 2 × 4. Kleiner vallen waarden of toetsen weg.",
+    "size_wifi": "Grootte op 10 inch (raster 5 × 5): het best 3 × 5, minstens 2 × 4 of 3 × 3. Kleiner vallen waarden of toetsen weg.",
+    "size_mobile": "Grootte op 10 inch (raster 5 × 5): het best 3 × 5, minstens 2 × 4 of 3 × 3. Kleiner vallen waarden of toetsen weg.",
+    "size_access": "Grootte op 10 inch (raster 5 × 5): het best 2 × 5, minstens 2 × 2."
   }
 }

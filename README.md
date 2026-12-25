@@ -46,8 +46,22 @@ Drawn by the rules of the plugin, in the pixels of a 10.1-inch CrowPanel (German
    entities in each tile's inspector, or use **Fill from a device**. What you leave empty is left out.
 5. Allow the screen to perform actions in Home Assistant (ESPHome, the device, Configure) when that is not on yet.
 
-## Good to know
+## How large the tiles should be
 
+Columns × rows on a 10-inch screen with a 5 × 5 grid:
+
+| Tile | Best | At least, with nothing left out |
+|---|---|---|
+| **Connection** | 2 × 5 | 2 × 4 |
+| **Wi-Fi** | 3 × 5 | 3 × 3 or 2 × 4 |
+| **Mobile network** | 3 × 5 | 3 × 3 or 2 × 4 |
+| **Access from outside** | 2 × 5 | 2 × 2 |
+
+From 3 columns on, the two sections of Wi-Fi and Mobile network stand side by side, else one under the other. In a
+smaller tile headings and values go first, keys last. Wi-Fi loses keys too at 2 × 2 and 2 × 3. On smaller screens the
+tiles need more of the grid, best the whole page.
+
+## Good to know
 
 - **Data limit** shows when a data limit is on in the router, else it says "No limit". From 80 % its dot is amber, from
   95 % red.

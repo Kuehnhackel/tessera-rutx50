@@ -45,8 +45,22 @@ Die Bilder sind nach den Regeln des Plugins gezeichnet, in den Maßen eines Crow
 5. Erlaube dem Bildschirm in Home Assistant, Aktionen auszuführen (ESPHome › Gerät › Konfigurieren), falls das noch
    nicht eingeschaltet ist.
 
-## Gut zu wissen
+## Wie groß die Kacheln sein sollten
 
+Breite × Höhe auf einem 10-Zoll-Display mit Raster 5 × 5:
+
+| Kachel | Am besten | Mindestens, damit nichts fehlt |
+|---|---|---|
+| **Verbindung** | 2 × 5 | 2 × 4 |
+| **WLAN** | 3 × 5 | 3 × 3 oder 2 × 4 |
+| **Mobilfunk** | 3 × 5 | 3 × 3 oder 2 × 4 |
+| **Zugriff von außen** | 2 × 5 | 2 × 2 |
+
+Ab 3 Spalten stehen die zwei Abschnitte von WLAN und Mobilfunk nebeneinander, sonst untereinander. Ist eine Kachel
+kleiner als nötig, fallen zuerst Überschriften und Werte weg, zuletzt Tasten. Bei WLAN fehlen mit 2 × 2 oder 2 × 3 auch
+Tasten. Auf kleineren Displays brauchen die Kacheln mehr Felder, am besten die ganze Seite.
+
+## Gut zu wissen
 
 - **Datenlimit:** Es erscheint, wenn am Router ein Datenlimit eingeschaltet ist, sonst steht dort „Kein Limit“. Ab 80 %
   wird der Punkt gelb, ab 95 % rot.

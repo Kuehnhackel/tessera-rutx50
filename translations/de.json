@@ -108,13 +108,13 @@
     "name": "RUTX50-Router",
     "summary": "Der Router im Wohnmobil auf dem Display: Uplink, Platz-WLAN mit Tastatur, SIM, Roaming und Zugriff von außen.",
     "connection_name": "Verbindung",
-    "connection_example": "Online über WLAN",
+    "connection_example": "Am besten 2 × 5, mindestens 2 × 4",
     "wifi_tile_name": "WLAN",
-    "wifi_example": "Suchen, wählen, verbinden",
+    "wifi_example": "Am besten 3 × 5, mindestens 2 × 4 oder 3 × 3",
     "mobile_name": "Mobilfunk",
-    "mobile_example": "Signal, SIM, Daten, Roaming",
+    "mobile_example": "Am besten 3 × 5, mindestens 2 × 4 oder 3 × 3",
     "access_name": "Zugriff von außen",
-    "access_example": "HTTP, HTTPS, SSH, Neustart",
+    "access_example": "Am besten 2 × 5, mindestens 2 × 2",
     "password_card_name": "WLAN-Passwort",
     "opt_uplink": "Aktiver Uplink",
     "opt_internet": "Internet",
@@ -151,6 +151,10 @@
     "opt_clients2": "Dazugezählt: zweites WLAN-Band",
     "opt_operator": "Netzbetreiber",
     "opt_limit": "Datenlimit genutzt (%)",
-    "opt_abroad": "Roaming aktiv"
+    "opt_abroad": "Roaming aktiv",
+    "size_connection": "Größe auf 10 Zoll (Raster 5 × 5): am besten 2 × 5, mindestens 2 × 4. Kleiner fallen Werte oder Tasten weg.",
+    "size_wifi": "Größe auf 10 Zoll (Raster 5 × 5): am besten 3 × 5, mindestens 2 × 4 oder 3 × 3. Kleiner fallen Werte oder Tasten weg.",
+    "size_mobile": "Größe auf 10 Zoll (Raster 5 × 5): am besten 3 × 5, mindestens 2 × 4 oder 3 × 3. Kleiner fallen Werte oder Tasten weg.",
+    "size_access": "Größe auf 10 Zoll (Raster 5 × 5): am besten 2 × 5, mindestens 2 × 2."
   }
 }
