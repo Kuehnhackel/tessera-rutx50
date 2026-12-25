@@ -84,7 +84,25 @@
     "state_mobile_first": "Mobiel eerst",
     "state_sim_1": "Sim 1",
     "state_sim_2": "Sim 2",
-    "password_none": "Laat leeg voor een open netwerk"
+    "password_none": "Laat leeg voor een open netwerk",
+    "over_wifi": "Internet via wifi",
+    "over_mobile": "Internet via mobiel",
+    "clients": "Verbonden apparaten",
+    "operator": "Provider",
+    "limit": "Datalimiet gebruikt",
+    "no_limit": "Geen limiet",
+    "abroad": "Roaming actief",
+    "yes": "Ja",
+    "no": "Nee",
+    "msg_scanning": "Netwerken zoeken ...",
+    "msg_scan_failed": "Zoeken mislukt:",
+    "msg_found": "Nieuwe netwerken: {n} ({seen} gezien, {saved} al opgeslagen)",
+    "msg_saved": "{name} opgeslagen",
+    "msg_removed": "{name} verwijderd",
+    "msg_connecting": "Verbinden met {name} ...",
+    "msg_not_saved": "{name} niet opgeslagen:",
+    "msg_not_removed": "{name} niet verwijderd:",
+    "msg_not_connected": "{name} niet verbonden:"
   },
   "app": {
     "name": "RUTX50-router",
@@ -126,6 +144,13 @@
     "opt_http": "HTTP-regel",
     "opt_https": "HTTPS-regel",
     "opt_ssh": "SSH-regel",
-    "opt_restart": "Router herstarten"
+    "opt_restart": "Router herstarten",
+    "opt_over_wifi": "Failover: wifi online",
+    "opt_over_mobile": "Failover: mobiel online",
+    "opt_clients": "Verbonden apparaten",
+    "opt_clients2": "Erbij geteld: tweede wifiband",
+    "opt_operator": "Provider",
+    "opt_limit": "Datalimiet gebruikt (%)",
+    "opt_abroad": "Roaming actief"
   }
 }

@@ -6,6 +6,15 @@
 
 namespace esphome::rutx50 {
 
+// A network the router found, out of the one text the integration makes of it: "Camping [5 GHz · secured · -61 dBm]".
+struct Network {
+  std::string name, band;
+  bool secured = false;
+  int bars = 0;  // 1 to 4; 0 when it does not say how strong it is
+};
+// False for a text of another shape, which is shown as it is.
+bool read_network(const std::string &text, Network &out);
+
 // The plugin: four tiles (connection, wifi, mobile, access) that show a router's entities and switch them, a popup that
 // asks first, a popup to choose from a list, and a card with a keyboard for the Wi-Fi password.
 class Rutx50 : public Component, public tessera::Plugin {
@@ -20,8 +29,11 @@ class Rutx50 : public Component, public tessera::Plugin {
   // What an entity option says, as the screen writes it: the integration's own words ("wifi_first", "sim_1",
   // "login_required") in the screen's language, and every other text, such as the name of a network, as it is.
   std::string word(const char *option, const char *state) const;
+  // A band as the integration writes it ("2.4 GHz"), with the screen's decimal sign.
+  std::string band(const std::string &band) const;
 
  protected:
+  std::string message(const std::string &said) const;
   char sent_entity_[96] = "";
   uint32_t sent_at_{0};  // millis()
   bool sent_ok_{false};

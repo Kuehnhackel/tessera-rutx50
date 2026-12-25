@@ -25,12 +25,30 @@ states:
   select.router_rutx50_uplink_prioritat:
     state: "wifi_first"
     attributes: {"options": ["wifi_first", "mobile_first"]}
+  binary_sensor.router_rutx50_failover_wlan_online:
+    state: "on"
+    attributes: {}
+  binary_sensor.router_rutx50_failover_mobilfunk_online:
+    state: "on"
+    attributes: {}
+  sensor.router_rutx50_dhcp_clients:
+    state: "7"
+    attributes: {}
+  sensor.router_internal_modem_netzbetreiber:
+    state: "Telekom.de"
+    attributes: {}
+  sensor.router_rutx50_datenlimit_genutzt_sim_1:
+    state: "42.6"
+    attributes: {"unit_of_measurement": "%"}
+  binary_sensor.router_internal_modem_roaming:
+    state: "off"
+    attributes: {}
   button.router_rutx50_wlans_suchen:
     state: "2026-12-25T10:00:00+00:00"
     attributes: {}
   select.router_rutx50_gefundene_wlans:
-    state: "Camping Ostsee"
-    attributes: {"options": ["Camping Ostsee", "Camping Ostsee 5G", "Hafen-Gast", "Strandbar", "FRITZ!Box 7590", "Platzwart", "Vodafone Hotspot", "WoMo-Nachbar", "Restaurant Kajüte"]}
+    state: "Camping Ostsee [5 GHz · secured · -52 dBm]"
+    attributes: {"options": ["Camping Ostsee [5 GHz · secured · -52 dBm]", "Camping Ostsee [2.4 GHz · secured · -58 dBm]", "Hafen-Gast [2.4 GHz · open · -64 dBm]", "Strandbar [5 GHz · secured · -71 dBm]", "FRITZ!Box 7590 [2.4 GHz · secured · -73 dBm]", "Platzwart [2.4 GHz · secured · -78 dBm]", "Vodafone Hotspot [5 GHz · open · -80 dBm]", "WoMo-Nachbar [2.4 GHz · secured · -84 dBm]", "Restaurant Kajüte [2.4 GHz · secured · -88 dBm]"]}
   text.router_rutx50_wlan_passwort:
     state: ""
     attributes: {}
@@ -38,7 +56,7 @@ states:
     state: "unknown"
     attributes: {}
   sensor.router_rutx50_letzte_wlan_aktion:
-    state: "Camping Ostsee gespeichert"
+    state: "9 new networks (14 seen, 2 already saved)"
     attributes: {}
   select.router_rutx50_gespeicherte_wlans:
     state: "Camping Ostsee"

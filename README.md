@@ -11,9 +11,9 @@ Teltonika RUTX50 on a 10-inch screen with an ESP32-P4.
 
 | Tile | What it shows and does |
 |---|---|
-| **Connection** | Active uplink, internet, connected Wi-Fi and its signal, hotspot login. Choose the priority, start the hotspot login. |
-| **Wi-Fi** | A new network in four steps: search, choose, type the password on the screen's keyboard, add. Connect to a saved network or remove it. |
-| **Mobile network** | Network, band, RSRP and SINR (with a green, amber or red dot), data used today and this month. Choose the SIM slot, switch roaming. |
+| **Connection** | Active uplink, internet, connected Wi-Fi, its signal, hotspot login, internet over Wi-Fi and over mobile, connected devices. Choose the priority, start a hotspot login. |
+| **Wi-Fi** | A new network in four steps: search, choose from a list with band, lock and signal strength, type the password on the screen, add. Connect to or remove saved networks. |
+| **Mobile network** | Operator, network, band, RSRP and SINR (with a green, amber or red dot), data used today and this month, the data limit used, roaming now. Choose the SIM slot, switch roaming. |
 | **Access from outside** | Allow or block HTTP, HTTPS and SSH from the internet, restart the router. |
 
 Roaming, access from outside, removing a network and the restart ask first.
@@ -48,6 +48,12 @@ Drawn by the rules of the plugin, in the pixels of a 10.1-inch CrowPanel (German
 
 ## Good to know
 
+
+- **Data limit** shows when a data limit is on in the router, else it says "No limit". From 80 % its dot is amber, from
+  95 % red.
+- **Internet over Wi-Fi and over mobile** come from the router's failover. Without it they say "–".
+- **Connected devices** counts every device with an address from the router, on a cable too. Only those on the Wi-Fi:
+  choose the sensor "Wi-Fi clients" on the tile instead, and the other band's as the second.
 - **Start hotspot login** opens the router for 10 minutes. How long (up to 30) is an option of the Connection tile.
 - **Password:** the tile says only whether one is set, never which. What you type shows as dots; the eye shows it. The
   screen forgets it when the keyboard closes. Teltonika Control keeps it in memory only and shows a mask in Home

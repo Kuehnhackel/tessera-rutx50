@@ -8,11 +8,12 @@ too; the bench's own pictures (the check on GitHub) are the ones that tell the t
 """
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
 import yaml
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageColor, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parents[1]
 PLUGINS, TESSERA = (Path(p).resolve() for p in sys.argv[1:3])
@@ -26,7 +27,7 @@ DARK = dict(PAGE='#000000', CARD='#1A1A1A', LINE='#292929', RAISED='#282828', KE
             ON_ACCENT='#FFFFFF', ACCENT='#0A93D2', GOOD='#66BB6A', BUSY='#FFB74D', ALERT='#EF5350')
 ICONS = dict(router=0xF0469, wifi=0xF05A9, phone=0xF03F2, shield=0xF099D, plus=0xF0415, connect=0xF0C54,
              trash=0xF0A79, restart=0xF0709, login=0xF0054, check=0xF012C, down=0xF0140, left=0xF0141, right=0xF0142,
-             eye=0xF0208, shift=0xF005D, erase=0xF004D, back=0xF004D, close=0xF0156)
+             eye=0xF0208, shift=0xF005D, erase=0xF004D, lock=0xF033E, back=0xF004D, close=0xF0156)
 
 
 class Screen:
@@ -224,6 +225,23 @@ class Screen:
         for i, o in enumerate(options[:n]):
             on, ry = o == chosen, top + i * (rh + gap)
             self.block(x, ry, room, rh, 'ACCENT' if on else 'BUTTON')
+            found = re.fullmatch(r'(.+) \[(.+?) · (secured|open) · (-\d+) dBm\]', o)
+            if found:
+                name, band, security, dbm = found.groups()
+                bw, bg, tall = px(6), px(3), px(24); at = x + room - pad - 4 * bw - 3 * bg
+                ink, soft = ('ON_ACCENT', 'ON_ACCENT') if on else ('INK', 'MUTED')
+                lit = sum(int(dbm) >= v for v in (-999, -75, -67, -55))
+                ground, full = (ImageColor.getrgb(self.look[c]) for c in ('ACCENT' if on else 'BUTTON', ink))
+                faint = tuple((4 * a + b) // 5 for a, b in zip(ground, full))
+                for k in range(4):
+                    bh = tall * (k + 1) // 4
+                    self.block(at + k * (bw + bg), ry + (rh + tall) // 2 - bh, bw, bh, ink if k < lit else faint, px(2))
+                at -= gap + ic
+                if security == 'secured': self.icon('lock', soft, at, ry, ic, rh)
+                band_w = self.tw('2.4 GHz', 'BODY') + 2; at -= gap + band_w
+                self.line(band.replace('.', self.t['decimal']), 'BODY', soft, at, ry, band_w, rh, 'r')
+                self.line(name, 'BODY_LARGE', ink, x + pad, ry, at - gap - x - pad, rh)
+                continue
             self.line(o, 'BODY_LARGE', 'ON_ACCENT' if on else 'INK', x + pad, ry, room - 3 * pad - ic, rh)
             if on: self.icon('check', 'ON_ACCENT', x + room - pad - ic, ry, ic, rh)
         if more:
@@ -272,14 +290,16 @@ class Screen:
 TILES = {
     'connection': [('value', 'uplink', 'uplink', 0), ('value', 'internet', 'internet', 0), ('value', 'wifi_name', 'wifi_name', 0),
                    ('value', 'wifi_signal', 'wifi_signal', 0), ('value', 'portal', 'portal', 0),
+                   ('value', 'over_wifi', 'over_wifi', 0), ('value', 'over_mobile', 'over_mobile', 0), ('value', 'clients', 'clients', 0),
                    ('select', 'priority', 'priority', 0), ('press', 'start', 'portal_start', 0, 'login')],
     'wifi': [('heading', '', 'new_network', 0), ('press', 'scan', 'scan', 0, 'wifi'), ('select', 'found', 'found', 0),
              ('password', 'password', 'password', 0), ('press', 'add', 'add', 0, 'plus'), ('note', 'result', 'result', 0),
              ('heading', '', 'saved_networks', 1), ('select', 'saved', 'saved', 1), ('press', 'connect', 'connect', 1, 'connect'),
              ('press', 'remove', 'remove', 1, 'trash')],
-    'mobile': [('heading', '', 'reception', 0), ('value', 'network', 'network', 0), ('value', 'band', 'band', 0),
+    'mobile': [('heading', '', 'reception', 0), ('value', 'operator', 'operator', 0), ('value', 'network', 'network', 0), ('value', 'band', 'band', 0),
                ('value', 'rsrp', 'rsrp', 0), ('value', 'sinr', 'sinr', 0), ('select', 'sim', 'sim', 0),
                ('heading', '', 'usage', 1), ('value', 'today', 'today', 1), ('value', 'month', 'month', 1),
+               ('value', 'limit', 'limit', 1), ('value', 'abroad', 'abroad', 1),
                ('switch', 'roaming1', 'roaming1', 1), ('switch', 'roaming2', 'roaming2', 1)],
     'access': [('switch', 'http', 'http', 0), ('switch', 'https', 'https', 0), ('switch', 'ssh', 'ssh', 0),
                ('press', 'restart', 'restart', 0, 'restart')],
@@ -289,10 +309,11 @@ TILES = {
 def states(lang):
     t = json.loads((HERE / f'translations/{lang}.json').read_text(encoding='utf-8'))['screen']
     dec = t['decimal']
-    kept = {'de': 'Camping Ostsee gespeichert', 'en': 'Camping Ostsee saved'}[lang]
+    kept = t['msg_found'].replace('{n}', '9').replace('{seen}', '14').replace('{saved}', '2')
     return dict(uplink=(t['state_wifi'], None), internet=(t['online'], 'GOOD'), wifi_name=('Camping Ostsee', None),
                 wifi_signal=('-61 dBm', 'GOOD'), portal=(t['state_idle'], None), priority=(t['state_wifi_first'], None),
-                found=('Camping Ostsee', None), password=(t['password_set'], None), result=(kept, None),
+                found=('Camping Ostsee · 5 GHz', None), over_wifi=(t['online'], 'GOOD'), over_mobile=(t['online'], 'GOOD'),
+                clients=('7', None), operator=('Telekom.de', None), limit=(f'42{dec}6 %', 'GOOD'), abroad=(t['no'], None), password=(t['password_set'], None), result=(kept, None),
                 saved=('Camping Ostsee', None), network=('5G NSA', None), band=('B3 + N78', None), rsrp=('-93 dBm', 'GOOD'),
                 sinr=('11 dB', 'BUSY'), sim=('SIM 1', None), today=(f'1{dec}84 GB', None), month=(f'42{dec}6 GB', None),
                 roaming1=(t['on'], 'BUSY'), roaming2=(t['off'], None), http=(t['off'], None), https=(t['off'], None),
@@ -311,7 +332,7 @@ def main():
     t = crow().t
     crow().page(WIFI_PAGE, de).done().save(out / 'wlan.png')
     crow(DARK).page(MOBILE_PAGE, de).done().save(out / 'mobilfunk.png')
-    crow().page(WIFI_PAGE, de).pick(t['found'], networks, 'Camping Ostsee').done().save(out / 'netz-waehlen.png')
+    crow().page(WIFI_PAGE, de).pick(t['found'], networks, networks[0]).done().save(out / 'netz-waehlen.png')
     crow(DARK).page(MOBILE_PAGE, de).ask(t['turn_on'].replace('{name}', t['http']), t['access_question'], t['yes_on'], True).done().save(out / 'rueckfrage.png')
     crow().keyboard('campingplatz').done().save(out / 'tastatur.png')
 

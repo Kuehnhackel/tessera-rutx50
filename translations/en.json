@@ -84,7 +84,25 @@
     "state_mobile_first": "Mobile first",
     "state_sim_1": "SIM 1",
     "state_sim_2": "SIM 2",
-    "password_none": "Leave it empty for an open network"
+    "password_none": "Leave it empty for an open network",
+    "over_wifi": "Internet over Wi-Fi",
+    "over_mobile": "Internet over mobile",
+    "clients": "Connected devices",
+    "operator": "Operator",
+    "limit": "Data limit used",
+    "no_limit": "No limit",
+    "abroad": "Roaming now",
+    "yes": "Yes",
+    "no": "No",
+    "msg_scanning": "Searching for networks ...",
+    "msg_scan_failed": "Search failed:",
+    "msg_found": "New networks: {n} ({seen} seen, {saved} already saved)",
+    "msg_saved": "{name} saved",
+    "msg_removed": "{name} removed",
+    "msg_connecting": "Connecting to {name} ...",
+    "msg_not_saved": "{name} not saved:",
+    "msg_not_removed": "{name} not removed:",
+    "msg_not_connected": "{name} not connected:"
   },
   "app": {
     "name": "RUTX50 router",
@@ -126,6 +144,13 @@
     "opt_http": "HTTP rule",
     "opt_https": "HTTPS rule",
     "opt_ssh": "SSH rule",
-    "opt_restart": "Restart the router"
+    "opt_restart": "Restart the router",
+    "opt_over_wifi": "Failover: Wi-Fi online",
+    "opt_over_mobile": "Failover: mobile online",
+    "opt_clients": "Connected devices",
+    "opt_clients2": "Added to it: second Wi-Fi band",
+    "opt_operator": "Operator",
+    "opt_limit": "Data limit used (%)",
+    "opt_abroad": "Roaming now"
   }
 }

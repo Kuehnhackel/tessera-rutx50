@@ -22,7 +22,8 @@ enum class Kind : uint8_t {
   PASSWORD,  // a key that opens the keyboard; it says whether a password is set, never which
 };
 // How good a value is, for its colour.
-enum class Judge : uint8_t { NONE, ONLINE, WIFI, RSRP, SINR };
+// PATH is a way to the internet that may be off without anything being wrong; ABROAD is on in a foreign network.
+enum class Judge : uint8_t { NONE, ONLINE, PATH, WIFI, RSRP, SINR, ABROAD, LIMIT };
 
 struct Item {
   Kind kind;
@@ -48,6 +49,9 @@ static const Item CONNECTION[] = {
     {Kind::VALUE, "wifi_name", "wifi_name"},
     {Kind::VALUE, "wifi_signal", "wifi_signal", 0, 0, nullptr, Judge::WIFI},
     {Kind::VALUE, "portal", "portal"},
+    {Kind::VALUE, "over_wifi", "over_wifi", 0, 0, nullptr, Judge::PATH},
+    {Kind::VALUE, "over_mobile", "over_mobile", 0, 0, nullptr, Judge::PATH},
+    {Kind::VALUE, "clients", "clients"},
     {Kind::SELECT, "priority", "priority"},
     {Kind::PORTAL, "portal", "portal_start", 0, ICON_LOGIN, "portal_question"},
 };
@@ -65,6 +69,7 @@ static const Item WIFI[] = {
 };
 static const Item MOBILE[] = {
     {Kind::HEADING, "", "reception", 0},
+    {Kind::VALUE, "operator", "operator", 0},
     {Kind::VALUE, "network", "network", 0},
     {Kind::VALUE, "band", "band", 0},
     {Kind::VALUE, "rsrp", "rsrp", 0, 0, nullptr, Judge::RSRP},
@@ -73,6 +78,8 @@ static const Item MOBILE[] = {
     {Kind::HEADING, "", "usage", 1},
     {Kind::VALUE, "today", "today", 1},
     {Kind::VALUE, "month", "month", 1},
+    {Kind::VALUE, "limit", "limit", 1, 0, nullptr, Judge::LIMIT},
+    {Kind::VALUE, "abroad", "abroad", 1, 0, nullptr, Judge::ABROAD},
     {Kind::SWITCH, "roaming1", "roaming1", 1, 0, "roaming_question", Judge::NONE, Tone::BUSY},
     {Kind::SWITCH, "roaming2", "roaming2", 1, 0, "roaming_question", Judge::NONE, Tone::BUSY},
 };
@@ -89,7 +96,7 @@ static const Panel PANELS[] = {
     {"mobile", "mobile", ICON_PHONE, MOBILE, size(MOBILE)},
     {"access", "access", ICON_SHIELD, ACCESS, size(ACCESS)},
 };
-static constexpr int MOST_ITEMS = 12;
+static constexpr int MOST_ITEMS = 16;
 static constexpr int DOT = 12;  // the dot of a judged value
 
 static bool is_key(Kind k) { return k != Kind::HEADING && k != Kind::VALUE && k != Kind::NOTE; }
@@ -105,8 +112,11 @@ static bool number_of(const char *text, float &out) {
 static Tone judged(Judge judge, const char *state, const char *unit) {
   if (judge == Judge::NONE || no_value(state)) return Tone::NORMAL;
   if (judge == Judge::ONLINE) return strcmp(state, "on") == 0 ? Tone::GOOD : Tone::ALERT;
+  if (judge == Judge::PATH) return strcmp(state, "on") == 0 ? Tone::GOOD : Tone::NORMAL;
+  if (judge == Judge::ABROAD) return strcmp(state, "on") == 0 ? Tone::BUSY : Tone::NORMAL;
   float v;
   if (!number_of(state, v)) return Tone::NORMAL;
+  if (judge == Judge::LIMIT) return v >= 95 ? Tone::ALERT : v >= 80 ? Tone::BUSY : Tone::GOOD;
   float good = 0, fair = 0;
   switch (judge) {
     case Judge::WIFI:
@@ -132,6 +142,8 @@ class PanelTile : public tessera::Tile {
     const int head_h = std::max(icon, ui::line_height(Font::HEADLINE));
     icon_ = line(c.parent, Font::ICON_SMALL, theme::ACCENT, 0, 0, icon, head_h);
     ui::set_text(icon_, ui::icon(panel_.icon));
+    // Two sensors of the same kind (one per Wi-Fi band) are shown as one number.
+    both_clients_ = strcmp(c.options["clients"] | "", c.options["clients2"] | "") != 0;
     title_ = line(c.parent, Font::HEADLINE, theme::INK, icon + gap, 0, c.width - icon - gap, head_h);
     ui::set_text(title_, c.name && c.name[0] ? c.name : plugin_->text(panel_.title));
 
@@ -175,6 +187,10 @@ class PanelTile : public tessera::Tile {
       // Of the password only whether there is one is kept.
       if (r.item->kind == Kind::PASSWORD) state = no_value(state) ? "" : "*";
       copy(r.state, sizeof(r.state), state);
+      float one, other;
+      if (both_clients_ && strcmp(r.item->id, "clients") == 0 && number_of(state, one) &&
+          number_of(entities["clients2"]["state"] | "", other))
+        snprintf(r.state, sizeof(r.state), "%d", static_cast<int>(one + other));
       copy(r.unit, sizeof(r.unit), e["attributes"]["unit_of_measurement"] | "");
     }
     paint();
@@ -349,9 +365,12 @@ class PanelTile : public tessera::Tile {
       if (plugin_->sent_now(r.entity) == Rutx50::Sent::FAILED) return plugin_->text("not_sent");
       return plugin_->text(r.state[0] ? "password_set" : "password_empty");
     }
+    if (r.item->judge == Judge::LIMIT && no_value(r.state)) return plugin_->text("no_limit");
     if (no_value(r.state)) return kind == Kind::SELECT && strcmp(r.state, "unknown") == 0 ? plugin_->text("choose") : "–";
     if (kind == Kind::SWITCH) return plugin_->text(strcmp(r.state, "on") == 0 ? "on" : "off");
-    if (r.item->judge == Judge::ONLINE) return plugin_->text(strcmp(r.state, "on") == 0 ? "online" : "offline");
+    if (r.item->judge == Judge::ABROAD) return plugin_->text(strcmp(r.state, "on") == 0 ? "yes" : "no");
+    if (r.item->judge == Judge::ONLINE || r.item->judge == Judge::PATH)
+      return plugin_->text(strcmp(r.state, "on") == 0 ? "online" : "offline");
     float v;
     if (!r.unit[0] || !number_of(r.state, v)) {
       return plugin_->word(r.item->id, r.state);
@@ -499,6 +518,7 @@ class PanelTile : public tessera::Tile {
   Rutx50 *plugin_;
   const Panel &panel_;
   int tile_ = -1, minutes_ = 10, count_ = 0;
+  bool both_clients_ = false;
   Row rows_[MOST_ITEMS];
   lv_obj_t *icon_{}, *title_{}, *empty_{};
 };
@@ -519,7 +539,71 @@ std::string Rutx50::word(const char *option, const char *state) const {
       const char *known = text((std::string("state_") + state).c_str());
       if (known && known[0]) return known;
     }
+  if (strcmp(option, "result") == 0) return message(state);
+  Network found;
+  if (strcmp(option, "found") == 0 && read_network(state, found)) return found.name + " · " + band(found.band);
   return state;
+}
+
+std::string Rutx50::band(const std::string &band) const {
+  std::string out = band;
+  for (char &c : out)
+    if (c == '.') c = text("decimal")[0];
+  return out;
+}
+
+// What the integration says of the last thing done with a network. It says so in English whatever the language of Home
+// Assistant; a sentence it does not say here, and the router's own reason, stay as they are.
+std::string Rutx50::message(const std::string &said) const {
+  using tessera::fill;
+  static constexpr struct {
+    const char *between, *key;
+  } FAILED[] = {{" not saved: ", "msg_not_saved"}, {" not removed: ", "msg_not_removed"}, {" not connected: ", "msg_not_connected"}};
+  for (const auto &f : FAILED) {
+    const size_t at = said.find(f.between);
+    if (at != std::string::npos)
+      return fill(text(f.key), "name", said.substr(0, at).c_str()) + " " + said.substr(at + strlen(f.between));
+  }
+  auto after = [&](const char *start) { return said.rfind(start, 0) == 0 ? said.substr(strlen(start)) : std::string(); };
+  if (!after("Scanning for networks").empty()) return text("msg_scanning");
+  std::string rest = after("Scan failed: ");
+  if (!rest.empty()) return std::string(text("msg_scan_failed")) + " " + rest;
+  rest = after("Saved ");
+  if (!rest.empty()) return fill(text("msg_saved"), "name", rest.c_str());
+  rest = after("Removed ");
+  if (!rest.empty()) return fill(text("msg_removed"), "name", rest.c_str());
+  rest = after("Connecting to ");
+  if (rest.size() > 4 && rest.compare(rest.size() - 4, 4, " ...") == 0)
+    return fill(text("msg_connecting"), "name", rest.substr(0, rest.size() - 4).c_str());
+  int fresh, seen, saved;
+  if (sscanf(said.c_str(), "%d new networks (%d seen, %d already saved)", &fresh, &seen, &saved) == 3) {
+    std::string out = fill(text("msg_found"), "n", std::to_string(fresh).c_str());
+    out = fill(out.c_str(), "seen", std::to_string(seen).c_str());
+    return fill(out.c_str(), "saved", std::to_string(saved).c_str());
+  }
+  return said;
+}
+
+bool read_network(const std::string &text, Network &out) {
+  static const std::string DOT_BETWEEN = " · ";
+  const size_t open = text.rfind(" [");
+  if (open == std::string::npos || open == 0 || text.back() != ']') return false;
+  const std::string inside = text.substr(open + 2, text.size() - open - 3);
+  const size_t first = inside.find(DOT_BETWEEN);
+  if (first == std::string::npos) return false;
+  const std::string rest = inside.substr(first + DOT_BETWEEN.size());
+  const size_t second = rest.find(DOT_BETWEEN);
+  const std::string security = rest.substr(0, second);
+  if (security != "secured" && security != "open") return false;
+  out.name = text.substr(0, open);
+  out.band = inside.substr(0, first);
+  out.secured = security == "secured";
+  out.bars = 0;
+  if (second != std::string::npos) {
+    const int dbm = atoi(rest.c_str() + second + DOT_BETWEEN.size());
+    if (dbm < 0) out.bars = dbm >= -55 ? 4 : dbm >= -67 ? 3 : dbm >= -75 ? 2 : 1;
+  }
+  return true;
 }
 
 void Rutx50::sent(const char *entity, bool ok) {

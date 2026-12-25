@@ -9,9 +9,9 @@ Kacheln auf dem Display. Gemacht für einen Teltonika RUTX50 auf einem 10-Zoll-D
 
 | Kachel | Was sie zeigt und kann |
 |---|---|
-| **Verbindung** | Aktiver Uplink, Internet, verbundenes WLAN, WLAN-Signal, Hotspot-Anmeldung. Priorität wählen, Hotspot-Anmeldung starten. |
-| **WLAN** | Ein neues Netz in vier Schritten: suchen, wählen, Passwort auf der Display-Tastatur tippen, hinzufügen. Gespeicherte Netze verbinden oder entfernen. |
-| **Mobilfunk** | Netz, Band, RSRP und SINR (mit grünem, gelbem oder rotem Punkt), Verbrauch heute und im Monat. SIM-Slot wählen, Roaming schalten. |
+| **Verbindung** | Aktiver Uplink, Internet, verbundenes WLAN, WLAN-Signal, Hotspot-Anmeldung, Internet über WLAN und über Mobilfunk, verbundene Geräte. Priorität wählen, Hotspot-Anmeldung starten. |
+| **WLAN** | Ein neues Netz in vier Schritten: suchen, aus der Liste mit Band, Schloss und Signalstärke wählen, Passwort auf der Display-Tastatur tippen, hinzufügen. Gespeicherte Netze verbinden oder entfernen. |
+| **Mobilfunk** | Betreiber, Netz, Band, RSRP und SINR (mit grünem, gelbem oder rotem Punkt), Verbrauch heute und im Monat, genutztes Datenlimit, Roaming aktiv. SIM-Slot wählen, Roaming schalten. |
 | **Zugriff von außen** | HTTP, HTTPS und SSH aus dem Internet erlauben oder sperren, Router neu starten. |
 
 Roaming, der Zugriff von außen, das Entfernen eines Netzes und der Neustart fragen vorher nach.
@@ -47,6 +47,12 @@ Die Bilder sind nach den Regeln des Plugins gezeichnet, in den Maßen eines Crow
 
 ## Gut zu wissen
 
+
+- **Datenlimit:** Es erscheint, wenn am Router ein Datenlimit eingeschaltet ist, sonst steht dort „Kein Limit“. Ab 80 %
+  wird der Punkt gelb, ab 95 % rot.
+- **Internet über WLAN und über Mobilfunk** kommen aus der Failover-Funktion des Routers. Ohne sie steht dort „–“.
+- **Verbundene Geräte** zählt alle Geräte mit einer Adresse vom Router, auch die am Kabel. Nur die im WLAN: Wähle an der
+  Kachel stattdessen den Sensor „WLAN-Clients“ und als zweiten den des anderen Bands.
 - **Hotspot-Anmeldung starten** öffnet den Router für 10 Minuten. Die Dauer (bis 30 Minuten) stellst du an der Kachel
   **Verbindung** ein.
 - **Passwort:** Die Kachel zeigt nur, ob eins gesetzt ist, nie welches. Was du tippst, erscheint als Punkte; das Auge

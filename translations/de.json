@@ -84,7 +84,25 @@
     "state_mobile_first": "Mobilfunk zuerst",
     "state_sim_1": "SIM 1",
     "state_sim_2": "SIM 2",
-    "password_none": "Für ein offenes Netz leer lassen"
+    "password_none": "Für ein offenes Netz leer lassen",
+    "over_wifi": "Internet über WLAN",
+    "over_mobile": "Internet über Mobilfunk",
+    "clients": "Verbundene Geräte",
+    "operator": "Betreiber",
+    "limit": "Datenlimit genutzt",
+    "no_limit": "Kein Limit",
+    "abroad": "Roaming aktiv",
+    "yes": "Ja",
+    "no": "Nein",
+    "msg_scanning": "Suche nach Netzen ...",
+    "msg_scan_failed": "Suche fehlgeschlagen:",
+    "msg_found": "Neue Netze: {n} ({seen} gesehen, {saved} schon gespeichert)",
+    "msg_saved": "{name} gespeichert",
+    "msg_removed": "{name} entfernt",
+    "msg_connecting": "Verbinde mit {name} ...",
+    "msg_not_saved": "{name} nicht gespeichert:",
+    "msg_not_removed": "{name} nicht entfernt:",
+    "msg_not_connected": "{name} nicht verbunden:"
   },
   "app": {
     "name": "RUTX50-Router",
@@ -126,6 +144,13 @@
     "opt_http": "HTTP-Regel",
     "opt_https": "HTTPS-Regel",
     "opt_ssh": "SSH-Regel",
-    "opt_restart": "Router neu starten"
+    "opt_restart": "Router neu starten",
+    "opt_over_wifi": "Failover: WLAN online",
+    "opt_over_mobile": "Failover: Mobilfunk online",
+    "opt_clients": "Verbundene Geräte",
+    "opt_clients2": "Dazugezählt: zweites WLAN-Band",
+    "opt_operator": "Netzbetreiber",
+    "opt_limit": "Datenlimit genutzt (%)",
+    "opt_abroad": "Roaming aktiv"
   }
 }

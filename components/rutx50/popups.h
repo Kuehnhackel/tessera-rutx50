@@ -56,6 +56,7 @@ class Picker : public tessera::Popup {
   static constexpr int MOST_ROWS = 7;
   int pages() const { return rows_ ? std::max(1, (static_cast<int>(options_.size()) + rows_ - 1) / rows_) : 1; }
   void paint();
+  bool networks() const { return strcmp(option_, "found") == 0; }
   Rutx50 *plugin_;
   char option_[24], entity_[96], name_[64];
   tessera::Text chosen_;
@@ -66,6 +67,7 @@ class Picker : public tessera::Popup {
   struct Row {
     Box box;
     lv_obj_t *back{}, *text{}, *check{};
+    lv_obj_t *band{}, *lock{}, *bar[4]{};  // of a found network, in place of the check
   } row_[MOST_ROWS];
   Key before_, after_;
 };

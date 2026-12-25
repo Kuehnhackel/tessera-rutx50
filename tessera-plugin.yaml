@@ -1,7 +1,7 @@
 # The manifest: who made the plugin, what it may do, and what the Tessera app shows. It holds no code and no words:
 # every name, label and hint below is a key into translations/<language>.json, part "app" (docs/MANIFEST.md).
 id: rutx50
-version: 0.1.1
+version: 0.2.0
 # 0.27 for entity options with a default, 0.31 for keys on a tile and tessera::wish on a tile and in a popup.
 api: "0.31"
 icon: router-wireless
@@ -30,7 +30,7 @@ tiles:
     name: connection_name
     icon: router-wireless
     sizes: { min: 2x2, max: 9x9 }
-    memory: 5000
+    memory: 7000
     example: connection_example
     from_device: true
     options:
@@ -44,6 +44,13 @@ tiles:
           default: sensor.router_rutx50_wlan_signal, label: opt_wifi_signal }
       - { id: portal, kind: entity, domains: [sensor], matches: [portal_state],
           default: sensor.router_rutx50_hotspot_anmeldung, label: opt_portal }
+      - { id: over_wifi, kind: entity, domains: [binary_sensor], matches: [failover_wifi_online],
+          default: binary_sensor.router_rutx50_failover_wlan_online, label: opt_over_wifi }
+      - { id: over_mobile, kind: entity, domains: [binary_sensor], matches: [failover_mobile_online],
+          default: binary_sensor.router_rutx50_failover_mobilfunk_online, label: opt_over_mobile }
+      - { id: clients, kind: entity, domains: [sensor], matches: [dhcp_clients, access_point_clients],
+          default: sensor.router_rutx50_dhcp_clients, label: opt_clients }
+      - { id: clients2, kind: entity, domains: [sensor], matches: [access_point_clients], label: opt_clients2 }
       - { id: priority, kind: entity, domains: [select], attributes: [options], matches: [priority],
           default: select.router_rutx50_uplink_prioritat, label: opt_priority }
       - { id: portal_minutes, kind: number, min: 1, max: 30, step: 1, unit: min, default: 10, label: opt_portal_minutes,
@@ -54,7 +61,7 @@ tiles:
     name: wifi_tile_name
     icon: wifi
     sizes: { min: 2x2, max: 9x9 }
-    memory: 6000
+    memory: 7500
     example: wifi_example
     from_device: true
     options:
@@ -80,10 +87,12 @@ tiles:
     name: mobile_name
     icon: phone
     sizes: { min: 2x2, max: 9x9 }
-    memory: 6000
+    memory: 8000
     example: mobile_example
     from_device: true
     options:
+      - { id: operator, kind: entity, domains: [sensor], matches: [operator],
+          default: sensor.router_internal_modem_netzbetreiber, label: opt_operator }
       - { id: network, kind: entity, domains: [sensor], matches: [connection_type],
           default: sensor.router_internal_modem_netzwerktyp, label: opt_network }
       - { id: band, kind: entity, domains: [sensor], matches: [band],
@@ -98,6 +107,10 @@ tiles:
           default: sensor.router_rutx50_datenverbrauch_heute, label: opt_today }
       - { id: month, kind: entity, domains: [sensor], attributes: [unit_of_measurement], matches: [data_month],
           default: sensor.router_rutx50_datenverbrauch_monat, label: opt_month }
+      - { id: limit, kind: entity, domains: [sensor], attributes: [unit_of_measurement], matches: [data_limit_percent],
+          default: sensor.router_rutx50_datenlimit_genutzt_sim_1, label: opt_limit }
+      - { id: abroad, kind: entity, domains: [binary_sensor], matches: [roaming],
+          default: binary_sensor.router_internal_modem_roaming, label: opt_abroad }
       - { id: roaming1, kind: entity, domains: [switch], matches: [daten_roaming_sim_1_erlauben, roaming_sim_1],
           default: switch.router_internal_modem_daten_roaming_sim_1_erlauben, label: opt_roaming1 }
       - { id: roaming2, kind: entity, domains: [switch], matches: [daten_roaming_sim_2_erlauben, roaming_sim_2],
@@ -108,7 +121,7 @@ tiles:
     name: access_name
     icon: shield-lock
     sizes: { min: 2x2, max: 9x9 }
-    memory: 3500
+    memory: 5000
     example: access_example
     from_device: true
     options:

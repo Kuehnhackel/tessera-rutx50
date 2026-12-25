@@ -92,6 +92,25 @@ void Picker::open(const tessera::PopupContext &c) {
     r.back = ui::block(c.parent, theme::BUTTON);
     place(r.back, r.box.x, r.box.y, r.box.w, r.box.h);
     ui::takes_taps(r.back);
+    if (networks()) {
+      // The name, then the band, a lock and how strong it is, each in a column of its own.
+      const int bar_w = ui::px(6), bar_gap = ui::px(3), bars = 4 * bar_w + 3 * bar_gap, tallest = ui::px(24);
+      int x = c.width - pad - bars;
+      for (int k = 0; k < 4; ++k) {
+        const int h = tallest * (k + 1) / 4;
+        r.bar[k] = ui::block(r.back, theme::INK);
+        lv_obj_set_style_radius(r.bar[k], ui::px(2), 0);
+        place(r.bar[k], x + k * (bar_w + bar_gap), (row_h + tallest) / 2 - h, bar_w, h);
+      }
+      x -= gap + icon;
+      r.lock = line(r.back, Font::ICON_SMALL, theme::MUTED, x, 0, icon, row_h);
+      ui::set_text(r.lock, ui::icon(ICON_LOCK));
+      const int band_w = ui::text_width(plugin_->band("2.4 GHz"), Font::BODY) + 2;
+      x -= gap + band_w;
+      r.band = line(r.back, Font::BODY, theme::MUTED, x, 0, band_w, row_h, LV_TEXT_ALIGN_RIGHT);
+      r.text = line(r.back, Font::BODY_LARGE, theme::INK, pad, 0, x - gap - pad, row_h);
+      continue;
+    }
     r.text = line(r.back, Font::BODY_LARGE, theme::INK, pad, 0, c.width - 3 * pad - icon, row_h);
     r.check = line(r.back, Font::ICON_SMALL, theme::ON_ACCENT, c.width - pad - icon, 0, icon, row_h);
     ui::set_text(r.check, ui::icon(ICON_CHECK));
@@ -134,9 +153,24 @@ void Picker::paint() {
     const bool there = at < options_.size(), chosen = there && options_[at] == chosen_;
     shown(r.back, there);
     if (!there) continue;
-    ui::set_text(r.text, plugin_->word(option_, options_[at].c_str()));
     ui::set_fill(r.back, Tone::NORMAL, chosen ? theme::ACCENT : theme::BUTTON);
     ui::set_color(r.text, chosen ? theme::ON_ACCENT : theme::INK);
+    if (networks()) {
+      Network n;
+      const bool read = read_network(options_[at].c_str(), n);
+      ui::set_text(r.text, read ? n.name : std::string(options_[at].c_str()));
+      ui::set_text(r.band, read ? plugin_->band(n.band) : std::string());
+      ui::set_color(r.band, chosen ? theme::ON_ACCENT : theme::MUTED);
+      ui::set_color(r.lock, chosen ? theme::ON_ACCENT : theme::MUTED);
+      shown(r.lock, read && n.secured);
+      for (int k = 0; k < 4; ++k) {
+        shown(r.bar[k], read && n.bars > 0);
+        ui::set_fill(r.bar[k], Tone::NORMAL, chosen ? theme::ON_ACCENT : theme::INK);
+        lv_obj_set_style_bg_opa(r.bar[k], k < n.bars ? LV_OPA_COVER : LV_OPA_20, 0);
+      }
+      continue;
+    }
+    ui::set_text(r.text, plugin_->word(option_, options_[at].c_str()));
     ui::set_color(r.check, theme::ON_ACCENT);
     shown(r.check, chosen);
   }

@@ -15,7 +15,8 @@ namespace ui = tessera::ui;
 static constexpr uint32_t ICON_ROUTER = 0xF0469, ICON_WIFI = 0xF05A9, ICON_PHONE = 0xF03F2, ICON_SHIELD = 0xF099D,
                           ICON_PLUS = 0xF0415, ICON_CONNECT = 0xF0C54, ICON_TRASH = 0xF0A79, ICON_RESTART = 0xF0709,
                           ICON_LOGIN = 0xF0054, ICON_CHECK = 0xF012C, ICON_DOWN = 0xF0140, ICON_LEFT = 0xF0141,
-                          ICON_RIGHT = 0xF0142, ICON_EYE = 0xF0208, ICON_SHIFT = 0xF005D, ICON_ERASE = 0xF004D;
+                          ICON_RIGHT = 0xF0142, ICON_EYE = 0xF0208, ICON_SHIFT = 0xF005D, ICON_ERASE = 0xF004D,
+                          ICON_LOCK = 0xF033E;
 
 inline void copy(char *to, size_t room, const char *from) {
   strncpy(to, from ? from : "", room - 1);
