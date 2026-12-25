@@ -136,10 +136,53 @@ void Picker::on_state(JsonObjectConst data) {
   if (!placed_ && !options_.empty()) {
     placed_ = true;
     for (size_t i = 0; i < options_.size(); ++i)
-      if (options_[i] == chosen_) page_ = static_cast<int>(i) / rows_;
+      if (is_chosen(i)) page_ = static_cast<int>(i) / rows_;
   }
   page_ = std::min(page_, pages() - 1);
   paint();
+}
+
+bool Picker::cut(size_t at) const {
+  const std::string text = options_[at].c_str();
+  return networks() && text.size() >= CUT_FROM && text.back() != ']';
+}
+
+// The chosen one comes whole.
+bool Picker::is_chosen(size_t at) const {
+  if (options_[at] == chosen_) return true;
+  return cut(at) && strncmp(options_[at].c_str(), chosen_.c_str(), strlen(options_[at].c_str())) == 0;
+}
+
+// How strong a network is. A cut one does not say it; the list runs from the strongest to the weakest, so it has what the
+// next one has that says it, or else the one before.
+int Picker::bars(size_t at) const {
+  Network n;
+  if (cut(at) && is_chosen(at) && read_network(chosen_.c_str(), n)) return n.bars;
+  for (size_t i = at; i < options_.size(); ++i)
+    if (read_network(options_[i].c_str(), n) && n.bars) return n.bars;
+  for (size_t i = at; i-- > 0;)
+    if (read_network(options_[i].c_str(), n) && n.bars) return n.bars;
+  return 0;
+}
+
+void Picker::choose(size_t at) {
+  if (!cut(at)) {
+    tessera::wish(entity_, tessera::Wish::OPTION, roomy::plain(options_[at]));
+    return;
+  }
+  // From the chosen one to this one, a step at a time. With none chosen the first step goes to the first of the list.
+  int from = -1;
+  for (size_t i = 0; i < options_.size(); ++i)
+    if (is_chosen(i)) from = static_cast<int>(i);
+  bool ok = from >= 0 || !chosen_.c_str()[0];
+  const int steps = static_cast<int>(at) - from;
+  JsonDocument fields;
+  fields["entity_id"] = entity_;
+  for (int i = 0; ok && i < std::abs(steps); ++i)
+    ok = steps > 0 ? tessera::action("select.select_next", "", fields.as<JsonVariantConst>())
+                   : tessera::action("select.select_previous", "", fields.as<JsonVariantConst>());
+  if (!ok) plugin_->sent(entity_, false);
+  tessera::refresh();
 }
 
 void Picker::paint() {
@@ -150,7 +193,7 @@ void Picker::paint() {
   for (int i = 0; i < rows_; ++i) {
     const size_t at = static_cast<size_t>(page_ * rows_ + i);
     Row &r = row_[i];
-    const bool there = at < options_.size(), chosen = there && options_[at] == chosen_;
+    const bool there = at < options_.size(), chosen = there && is_chosen(at);
     shown(r.back, there);
     if (!there) continue;
     ui::set_fill(r.back, Tone::NORMAL, chosen ? theme::ACCENT : theme::BUTTON);
@@ -158,6 +201,7 @@ void Picker::paint() {
     if (networks()) {
       Network n;
       const bool read = read_network(options_[at].c_str(), n);
+      if (read) n.bars = bars(at);
       ui::set_text(r.text, read ? n.name : std::string(options_[at].c_str()));
       ui::set_text(r.band, read ? plugin_->band(n.band) : std::string());
       ui::set_color(r.band, chosen ? theme::ON_ACCENT : theme::MUTED);
@@ -200,7 +244,7 @@ void Picker::on_tap() {
   for (int i = 0; i < rows_; ++i) {
     const size_t at = static_cast<size_t>(page_ * rows_ + i);
     if (at >= options_.size() || !row_[i].box.hit(p)) continue;
-    if (!(options_[at] == chosen_)) tessera::wish(entity_, tessera::Wish::OPTION, roomy::plain(options_[at]));
+    if (!is_chosen(at)) choose(at);
     tessera::close_popup(plugin_);
     return;
   }

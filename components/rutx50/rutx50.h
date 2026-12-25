@@ -12,8 +12,11 @@ struct Network {
   bool secured = false;
   int bars = 0;  // 1 to 4; 0 when it does not say how strong it is
 };
-// False for a text of another shape, which is shown as it is.
+// False for a text of another shape, which is shown as it is. The app cuts a text of a list to 48 bytes, so the end of
+// a long one may be missing: the name (at most 32 bytes) and the band are always whole, the security has its first letter,
+// and how strong it is stays 0.
 bool read_network(const std::string &text, Network &out);
+constexpr size_t CUT_FROM = 45;  // a cut text is 45 to 48 bytes long, as no character is broken
 
 // The plugin: four tiles (connection, wifi, mobile, access) that show a router's entities and switch them, a popup that
 // asks first, a popup to choose from a list, and a card with a keyboard for the Wi-Fi password.

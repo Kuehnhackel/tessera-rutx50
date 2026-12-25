@@ -57,6 +57,11 @@ class Picker : public tessera::Popup {
   int pages() const { return rows_ ? std::max(1, (static_cast<int>(options_.size()) + rows_ - 1) / rows_) : 1; }
   void paint();
   bool networks() const { return strcmp(option_, "found") == 0; }
+  // An option the app cut, which Home Assistant would not know: it is chosen by its place in the list.
+  bool cut(size_t at) const;
+  bool is_chosen(size_t at) const;
+  int bars(size_t at) const;
+  void choose(size_t at);
   Rutx50 *plugin_;
   char option_[24], entity_[96], name_[64];
   tessera::Text chosen_;

@@ -48,7 +48,7 @@ states:
     attributes: {}
   select.router_rutx50_gefundene_wlans:
     state: "Camping Ostsee [5 GHz · secured · -52 dBm]"
-    attributes: {"options": ["Camping Ostsee [5 GHz · secured · -52 dBm]", "Camping Ostsee [2.4 GHz · secured · -58 dBm]", "Hafen-Gast [2.4 GHz · open · -64 dBm]", "Strandbar [5 GHz · secured · -71 dBm]", "FRITZ!Box 7590 [2.4 GHz · secured · -73 dBm]", "Platzwart [2.4 GHz · secured · -78 dBm]", "Vodafone Hotspot [5 GHz · open · -80 dBm]", "WoMo-Nachbar [2.4 GHz · secured · -84 dBm]", "Restaurant Kajüte [2.4 GHz · secured · -88 dBm]"]}
+    attributes: {"options": ["Camping Ostsee [5 GHz · secured · -52 dBm]", "Camping Ostsee [2.4 GHz · secured · -58 dBm]", "Hafen-Gast [2.4 GHz · open · -64 dBm]", "Strandbar [5 GHz · secured · -71 dBm]", "FRITZ!Box 7590 [2.4 GHz · secured · -73 dBm]", "Wohnmobilhafen Stadtwerke Nord [2.4 GHz · secure", "Platzwart [2.4 GHz · secured · -78 dBm]", "Vodafone Hotspot [5 GHz · open · -80 dBm]", "WoMo-Nachbar [2.4 GHz · secured · -84 dBm]", "Restaurant Kajüte [2.4 GHz · secured · -88 dBm]"]}
   text.router_rutx50_wlan_passwort:
     state: ""
     attributes: {}

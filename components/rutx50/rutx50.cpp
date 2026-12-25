@@ -608,19 +608,22 @@ std::string Rutx50::message(const std::string &said) const {
 bool read_network(const std::string &text, Network &out) {
   static const std::string DOT_BETWEEN = " · ";
   const size_t open = text.rfind(" [");
-  if (open == std::string::npos || open == 0 || text.back() != ']') return false;
-  const std::string inside = text.substr(open + 2, text.size() - open - 3);
+  if (open == std::string::npos || open == 0) return false;
+  const bool whole = text.back() == ']';
+  if (!whole && text.size() < CUT_FROM) return false;
+  const std::string inside = text.substr(open + 2, text.size() - open - 2 - (whole ? 1 : 0));
   const size_t first = inside.find(DOT_BETWEEN);
   if (first == std::string::npos) return false;
   const std::string rest = inside.substr(first + DOT_BETWEEN.size());
   const size_t second = rest.find(DOT_BETWEEN);
-  const std::string security = rest.substr(0, second);
-  if (security != "secured" && security != "open") return false;
+  const std::string security = rest.substr(0, rest.find(' '));
+  auto says = [&](const char *word) { return whole ? security == word : std::string(word).rfind(security, 0) == 0; };
+  if (security.empty() || (!says("secured") && !says("open"))) return false;
   out.name = text.substr(0, open);
   out.band = inside.substr(0, first);
-  out.secured = security == "secured";
+  out.secured = says("secured");
   out.bars = 0;
-  if (second != std::string::npos) {
+  if (whole && second != std::string::npos) {
     const int dbm = atoi(rest.c_str() + second + DOT_BETWEEN.size());
     if (dbm < 0) out.bars = dbm >= -55 ? 4 : dbm >= -67 ? 3 : dbm >= -75 ? 2 : 1;
   }

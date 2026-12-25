@@ -1,7 +1,7 @@
 # The manifest: who made the plugin, what it may do, and what the Tessera app shows. It holds no code and no words:
 # every name, label and hint below is a key into translations/<language>.json, part "app" (docs/MANIFEST.md).
 id: rutx50
-version: 0.2.2
+version: 0.2.3
 # 0.27 for entity options with a default, 0.31 for keys on a tile and tessera::wish on a tile and in a popup.
 api: "0.31"
 icon: router-wireless
@@ -17,8 +17,8 @@ flash_kb: 30
 permissions:
   # The keys press the router's buttons, the lists choose an option, the switches switch roaming and the firewall's
   # rules, the keyboard sends the Wi-Fi password, and one key opens the router for a hotspot's login page.
-  home_assistant_actions: [button.press, select.select_option, switch.turn_on, switch.turn_off, text.set_value,
-                           teltonika_control.portal_mode]
+  home_assistant_actions: [button.press, select.select_option, select.select_next, select.select_previous,
+                           switch.turn_on, switch.turn_off, text.set_value, teltonika_control.portal_mode]
 
 # The entities are those of the integration Teltonika Control (github.com/BetaHydri/teltonika-control-ha), which this
 # plugin needs. Every option holds the one a RUTX50 called "Router RUTX50" has in a German Home Assistant, so the tiles

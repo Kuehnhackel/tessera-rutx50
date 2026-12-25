@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.3
+- Networks with a long name (from about 17 letters) show their band, lock and signal in the list, and can be chosen.
+
 ## 0.2.2
 - In a low tile two short keys stand side by side, so "4. Add" of the Wi-Fi tile and the router's restart no longer go
   missing at two rows.
