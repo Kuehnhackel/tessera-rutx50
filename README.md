@@ -64,6 +64,8 @@ tiles need more of the grid, best the whole page.
 
 ## Good to know
 
+- **Tried on:** a CrowPanel Advanced 10.1" (ESP32-P4), with the tiles Wi-Fi and Mobile network. The 4-inch Guition and
+  the CYD were checked only on Tessera's bench, not on the device.
 - **Data limit** shows when a data limit is on in the router, else it says "No limit". From 80 % its dot is amber, from
   95 % red.
 - **Internet over Wi-Fi and over mobile** come from the router's failover. Without it they say "–".

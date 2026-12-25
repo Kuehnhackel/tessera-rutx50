@@ -62,6 +62,8 @@ zuletzt Tasten. WLAN mit 2 Reihen braucht mindestens 3 Spalten, sonst fehlen Tas
 
 ## Gut zu wissen
 
+- **Ausprobiert auf:** CrowPanel Advanced 10.1" (ESP32-P4) mit den Kacheln WLAN und Mobilfunk. Guition 4 Zoll und CYD
+  sind nur auf dem Prüfstand von Tessera geprüft, nicht am Gerät.
 - **Datenlimit:** Es erscheint, wenn am Router ein Datenlimit eingeschaltet ist, sonst steht dort „Kein Limit“. Ab 80 %
   wird der Punkt gelb, ab 95 % rot.
 - **Internet über WLAN und über Mobilfunk** kommen aus der Failover-Funktion des Routers. Ohne sie steht dort „–“.
