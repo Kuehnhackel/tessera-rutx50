@@ -375,8 +375,12 @@ class PanelTile : public tessera::Tile {
     ui::set_font(r.value, font);
     lv_obj_set_pos(r.value, r.said.x, r.said.y + (r.said.h - h) / 2);
     ui::set_text(r.value, words);
-    if (r.item->kind == Kind::VALUE && r.mark)
-      lv_obj_set_x(r.mark, r.said.x + r.said.w - std::min(r.said.w, ui::text_width(words, font)) - ui::px(DOT + 8));
+    if (r.item->kind != Kind::VALUE || !r.mark) return;
+    // The label is as wide as its words, so the dot stands beside it and not in its empty part.
+    const int w = std::min(r.said.w, ui::text_width(words, font) + 2);
+    lv_obj_set_width(r.value, w);
+    lv_obj_set_x(r.value, r.said.x + r.said.w - w);
+    lv_obj_set_x(r.mark, r.said.x + r.said.w - w - ui::px(DOT) - ui::px(8));
   }
 
   void paint() {
