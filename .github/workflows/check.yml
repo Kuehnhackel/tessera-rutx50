@@ -36,12 +36,21 @@ jobs:
       - name: The manifest, as the newest Tessera reads it
         shell: bash
         run: |
-          TESSERA_REF=main python3 tessera-plugins/tools/check.py plugin 2>&1 | tee bench.log
+          # Tried again when GitHub is too busy to hand out a file.
+          for try in 1 2 3; do
+            TESSERA_REF=main python3 tessera-plugins/tools/check.py plugin 2>&1 | tee bench.log && break
+            [ $try = 3 ] && exit 1
+            sleep 20
+          done
           rm -r tessera-plugins/tools/.cache
       - run: python3 tessera-plugins/tools/preview.py --setup
       - name: Build and photograph
         shell: bash
-        run: python3 tessera-plugins/tools/preview.py plugin --board ${{ matrix.board }} --strict 2>&1 | tee bench.log
+        run: |
+          # The manifest's rules from the copy --setup fetched, not from the network again.
+          tree="$PWD/tessera-plugins/tools/.cache/tessera-$TESSERA_REF"
+          export TESSERA_MANIFEST="$tree/screen_manager/app/plugin_manifest.py" TESSERA_BOARDS="$tree/boards.yaml"
+          python3 tessera-plugins/tools/preview.py plugin --board ${{ matrix.board }} --strict 2>&1 | tee bench.log
       - name: Say what went wrong
         if: failure()
         shell: bash
